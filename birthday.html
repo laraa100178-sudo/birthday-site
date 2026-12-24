@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفاجأة فوفي ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #1b1526 0%, #2d1f3d 45%, #161320 100%);
+      color: #f8f4ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 90px;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .section {
+      display: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      border-radius: 26px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      animation: fadeUp 0.45s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f7c6ff;
+      background: rgba(247, 198, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(247, 198, 255, 0.25);
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.4;
+      background: linear-gradient(90deg, #ffffff, #f2b6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #f6e7ff;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.9;
+      color: #dfd5ec;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      margin-top: 10px;
+      background: linear-gradient(135deg, #c06cff, #ff7eb3);
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(204, 108, 255, 0.35);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
+    }
+
+    /* قسم الأغنية */
+    .disc {
+      width: 130px;
+      height: 130px;
+      margin: 10px auto 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #1b1526 18%, #c06cff 20%, #2a1d3d 65%, #ff7eb3 100%);
+      border: 4px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 30px rgba(204, 108, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .disc.playing {
+      animation: spin 6s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .player-controls {
+      background: rgba(0, 0, 0, 0.24);
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .play-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #c06cff, #ff7eb3);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 126, 179, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #c06cff, #ff7eb3);
+      border-radius: 999px;
+      transition: width 0.15s linear;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #cbbfe0;
+    }
+
+    /* قسم الذكريات */
+    .memories-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+      text-align: right;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-left: 2px;
+    }
+
+    .memory-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .memory-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f7c6ff;
+      margin-bottom: 6px;
+    }
+
+    .memory-card p {
+      font-size: 13.5px;
+      margin-bottom: 0;
+      color: #e6dcf4;
+    }
+
+    .memory-photo {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: block;
+    }
+
+    .memory-caption {
+      font-size: 14px !important;
+      font-weight: 700;
+      color: #ffd6f5 !important;
+      text-align: center;
+      line-height: 1.9 !important;
+    }
+
+    /* قسم الرسالة */
+    .letter-box {
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: right;
+      border-right: 3px solid #ff7eb3;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .letter-box p {
+      font-size: 14.5px;
+      line-height: 2;
+      color: #f3ecfa;
+      margin-bottom: 12px;
+    }
+
+    .letter-box p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .signature {
+      margin-top: 14px;
+      text-align: left;
+      font-weight: 700;
+      color: #f7c6ff;
+      font-size: 14px;
+    }
+
+    /* شريط التنقل السفلي */
+    .bottom-nav {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 420px;
+      background: rgba(24, 18, 36, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: #b9aecb;
+      padding: 10px 4px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn span.icon {
+      font-size: 18px;
+    }
+
+    .nav-btn.active {
+      background: rgba(192, 108, 255, 0.22);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- تم ربط الأغنية من الرابط المباشر الجديد -->
+  <audio id="bgMusic" src="https://files.catbox.moe/8439vx.m4a" preload="metadata"></audio>
+
+  <div class="app-container">
+
+    <!-- 1. الرئيسية -->
+    <section id="home" class="section active">
+      <div class="badge">يوم ميلاد سعيد 🎉</div>
+      <h1>كل عام وانتي بخير يادنيتي كلها</h1>
+      <p>
+        سويت لك هالصفحه البسيطه واتمنى تعجبك🙃 تعب اسبوع كامل🙏🏻
+      </p>
+      <p>تنقلي بين الأقسام من تحت، أو ابدئي على طول بأغنيتنا.</p>
+      <button class="btn-primary" onclick="goTo('song', true)">افتحي المفاجأة ✨</button>
+    </section>
+
+    <!-- 2. صفحة الأغنية -->
+    <section id="song" class="section">
+      <div class="badge">موسيقى 🎵</div>
+      <h2>أغنيتنا</h2>
+      <p>احبك ياكل روحي</p>
+
+      <div class="disc" id="disc">♪</div>
+
+      <div class="player-controls">
+        <button class="play-btn" id="playBtn" onclick="toggleMusic()">▶</button>
+        <div class="progress-bar" id="progressBar" onclick="seekMusic(event)">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="time-row">
+          <span id="currentTime">0:00</span>
+          <span id="durationTime">0:00</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="goTo('memories')">كمّلي لذكرياتنا ◀</button>
+    </section>
+
+    <!-- 3. صفحة الذكريات -->
+    <section id="memories" class="section">
+      <div class="badge">ذكرياتنا 💭</div>
+      <h2>لحظاتنا سوا</h2>
+      <p>هنا بعض المواقف اللي دايم تخليني أبتسم إذا تذكرتها:</p>
+
+      <div class="memories-list">
+        <div class="memory-card">
+          <h3>التعليق الأول 🤍</h3>
+          <img class="memory-photo" src="https://files.catbox.moe/v4jcsb.jpeg" alt="ذكرى التعليق الأول لفوفي" />
+          <p class="memory-caption">الأولى هنا والأولى بقلبي</p>
+        </div>
+
+        <div class="memory-card">
+          <h3>شعوري دايم 💫</h3>
+          <img class="memory-photo" src="https://files.catbox.moe/8btebj.jpeg" alt="ذكرى فوفي" />
+          <p class="memory-caption">وأنا فعلاً على شوفتك مغرم وملهوف</p>
+        </div>
+
+        <div class="memory-card">
+          <h3>ذكرى ثالثة ✨</h3>
+          <img class="memory-photo" src="https://files.catbox.moe/wdnnla.jpeg" alt="الذكرى الثالثة لفوفي" />
+          <p class="memory-caption">
+            يا حي أشعارك.. وحي المراسيل أنشهد إن الخفوق يفز لا منها وصلت<br>
+            لا شفتها ينجلي من عيني الليل وتبسم لي جروح بصدري تعافت
+          </p>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="goTo('letter')">اقرئي رسالتي لك ◀</button>
+    </section>
+
+    <!-- 4. صفحة الرسالة -->
+    <section id="letter" class="section">
+      <div class="badge">رسالة لك 💌</div>
+      <h2>رسالتي لفوفي</h2>
+
+      <div class="letter-box">
+        <p>
+          كل عام وأنت بخير يا من أزهرت بوجودك الأيام وتزينت بحضورك اللحظات.
+        </p>
+        <p>
+          أسأل الله أن يجعل عامك هذا بداية خير وفرح وأن تتحقق فيه كل أمانيك الكبيرة والصغيرة يا زهرة رقيقة تملأ الحياة بهجة ويا طيبا يسكن القلوب راحة.
+        </p>
+        <p>
+          أرجو أن تكون أيامك المقبلة مملوءة بالحب والسلام والنجاحات المتتالية.
+        </p>
+        <p>
+          يوم ميلاد سعيد وعمرك مديد وابتسامتك لا تغيب، ميلادك بالنسبة لي مو مجرد تاريخ هو اليوم اللي أقدر أقول فيه إن الدنيا كسبت شخص جميل جداً. أتمنى تكون هالسنة بداية لأيام أخف وأحلى عليك وتعيشين فيها أشياء كثيرة كنت تتمنينها من زمان. أتمنى تضحكين أكثر وترتاحين أكثر وتنسين كل شيء كان يضايقك، وأتمنى ما يمر عليك يوم تحسين فيه إنك لحالك أو انك مو مهمة لأنك فعلاً غالية ومكانتك كبيرة عندي. مهما كتبت ما راح أوفيك حقك، وأتمنى تظلين بنفس روحك وضحكتك وتفاصيلك اللي تخلي وجودك مختلف.
+        </p>
+        <p>
+          كل عام وانتي بخير ❣️❣️
+        </p>
+        <div class="signature">من لولو💕</div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- شريط التنقل السفلي -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="home" onclick="goTo('home')">
+      <span class="icon">🏠</span>
+      <span>البداية</span>
+    </button>
+    <button class="nav-btn" data-target="song" onclick="goTo('song')">
+      <span class="icon">🎵</span>
+      <span>أغنيتنا</span>
+    </button>
+    <button class="nav-btn" data-target="memories" onclick="goTo('memories')">
+      <span class="icon">💭</span>
+      <span>ذكرياتنا</span>
+    </button>
+    <button class="nav-btn" data-target="letter" onclick="goTo('letter')">
+      <span class="icon">💌</span>
+      <span>رسالتي</span>
+    </button>
+  </nav>
+
+  <script>
+    const audio = document.getElementById('bgMusic');
+    const playBtn = document.getElementById('playBtn');
+    const disc = document.getElementById('disc');
+    const progressFill = document.getElementById('progressFill');
+    const currentTimeEl = document.getElementById('currentTime');
+    const durationTimeEl = document.getElementById('durationTime');
+
+    function goTo(sectionId, autoPlay = false) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === sectionId);
+      });
+
+      if (autoPlay && audio.paused) {
+        toggleMusic();
+      }
+    }
+
+    function toggleMusic() {
+      if (audio.paused) {
+        audio.play().then(() => {
+          playBtn.textContent = '⏸';
+          disc.classList.add('playing');
+        }).catch(() => {});
+      } else {
+        audio.pause();
+        playBtn.textContent = '▶';
+        disc.classList.remove('playing');
+      }
+    }
+
+    function formatTime(sec) {
+      if (isNaN(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    audio.addEventListener('loadedmetadata', () => {
+      durationTimeEl.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      const percent = (audio.currentTime / audio.duration) * 100;
+      progressFill.style.width = `${percent || 0}%`;
+      currentTimeEl.textContent = formatTime(audio.currentTime);
+    });
+
+    audio.addEventListener('ended', () => {
+      playBtn.textContent = '▶';
+      disc.classList.remove('playing');
+      progressFill.style.width = '0%';
+    });
+
+    function seekMusic(e) {
+      const bar = e.currentTarget;
+      const clickX = e.offsetX;
+      const width = bar.clientWidth;
+      if (!isNaN(audio.duration)) {
+        audio.currentTime = (clickX / width) * audio.duration;
+      }
+    }
+  </script>
+</body>
+</html>
